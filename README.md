@@ -1,16 +1,17 @@
 # builds
 
 [![CI](https://github.com/vishwasvijayabaskar-code/builds/actions/workflows/ci.yml/badge.svg)](https://github.com/vishwasvijayabaskar-code/builds/actions/workflows/ci.yml)
-![tests](https://img.shields.io/badge/tests-103%20passing-3fb950)
+![tests](https://img.shields.io/badge/tests-135%20passing-3fb950)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-**13 self-contained, runnable projects** across AI safety, backend security, and
-full-stack — each with a pure, tested core and a real demo. Every project **runs
-with zero external services**: OpenAI, Supabase, Redis, Postgres, S3, and Apify
-are all optional swaps documented in each README, with a local fallback in their place.
+**17 self-contained, runnable projects** across AI safety, backend security,
+full-stack, and classic algorithms — each with a pure, tested core and a real
+demo. Every project **runs with zero external services**: OpenAI, Supabase, Redis,
+Postgres, S3, and Apify are all optional swaps documented in each README, with a
+local fallback in their place.
 
 ```bash
-./run-tests.sh          # runs all 103 tests (Python + Node)
+./run-tests.sh          # runs all 135 tests (Python + Node)
 ```
 
 ---
@@ -40,7 +41,15 @@ are all optional swaps documented in each README, with a local fallback in their
 | 13 | [URL Shortener + Analytics](13-url-shortener) | Node · Postgres | base62 codes + click/referrer analytics | 9 |
 | 07 | [Content Analytics Pipeline](07-content-analytics) | Next.js · Postgres · Apify · Chart.js | Tracks performance, predicts what to post next | 7 |
 
-**Total: 103 tests, all passing.**
+## ⚙️ Algorithms & infra
+| # | Project | Stack | What it does | Tests |
+|---|---------|-------|--------------|:-----:|
+| 14 | [LRU + LFU Cache](14-lru-lfu-cache) | Node | Two O(1) eviction policies with hit/miss stats | 9 |
+| 15 | [Consistent Hashing](15-consistent-hashing) | Node | Hash ring w/ virtual nodes, minimal remapping | 7 |
+| 16 | [Bloom Filter](16-bloom-filter) | Node | Probabilistic set, tunable false-positive rate | 7 |
+| 17 | [Trie Autocomplete](17-trie-autocomplete) | Node | Weighted top-K prefix completion (best-first) | 9 |
+
+**Total: 135 tests, all passing.**
 
 ---
 

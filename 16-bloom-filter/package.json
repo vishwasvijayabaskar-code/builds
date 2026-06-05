@@ -1,0 +1,8 @@
+{
+  "name": "bloom-filter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "comment": "Zero dependencies. Probabilistic set with tunable false-positive rate."
+}

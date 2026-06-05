@@ -1,0 +1,8 @@
+{
+  "name": "lru-lfu-cache",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "comment": "Zero dependencies. O(1) LRU and LFU caches."
+}

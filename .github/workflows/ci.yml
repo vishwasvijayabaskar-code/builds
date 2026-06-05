@@ -39,7 +39,8 @@ jobs:
         run: |
           set -e
           for d in 03-scholarship-matcher 04-encrypted-vault 05-rate-limiter \
-                   07-content-analytics 11-secrets-scanner 12-password-strength 13-url-shortener; do
+                   07-content-analytics 11-secrets-scanner 12-password-strength 13-url-shortener \
+                   14-lru-lfu-cache 15-consistent-hashing 16-bloom-filter 17-trie-autocomplete; do
             echo "::group::$d"
             (cd "$d" && node --test)
             echo "::endgroup::"
