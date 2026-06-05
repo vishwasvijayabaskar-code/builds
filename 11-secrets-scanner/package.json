@@ -1,0 +1,12 @@
+{
+  "name": "secrets-scanner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "secrets-scan": "./cli.mjs" },
+  "scripts": {
+    "scan": "node cli.mjs",
+    "test": "node --test"
+  },
+  "comment": "Zero dependencies. Use as a CLI, a library (import { scan }), or a pre-commit / CI gate."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "url-shortener",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "comment": "Zero dependencies. JSON-file persistence by default; swap in Postgres by reimplementing the { load, save } store (schema in README)."
+}

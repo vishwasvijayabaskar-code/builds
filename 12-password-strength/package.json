@@ -1,0 +1,11 @@
+{
+  "name": "password-strength",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "pwcheck": "./cli.mjs" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "comment": "Zero dependencies. Breach check uses HaveIBeenPwned's k-anonymity range API and is fully optional (offline returns null)."
+}

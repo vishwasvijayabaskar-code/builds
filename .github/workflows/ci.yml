@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    name: Python suites (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest
+      - name: Run pytest for each Python project
+        run: |
+          set -e
+          for d in 01-sycophancy-detector 02-bias-audit-dashboard 06-prompt-classifier \
+                   08-groundedness-detector 09-pii-redactor 10-injection-detector; do
+            echo "::group::$d"
+            (cd "$d" && python3 -m pytest -q)
+            echo "::endgroup::"
+          done
+
+  node:
+    name: Node suites (node --test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Seed content-analytics dataset
+        run: node 07-content-analytics/scripts/seed.mjs
+      - name: Run node --test for each Node project
+        run: |
+          set -e
+          for d in 03-scholarship-matcher 04-encrypted-vault 05-rate-limiter \
+                   07-content-analytics 11-secrets-scanner 12-password-strength 13-url-shortener; do
+            echo "::group::$d"
+            (cd "$d" && node --test)
+            echo "::endgroup::"
+          done
