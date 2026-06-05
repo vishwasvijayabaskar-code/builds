@@ -7,5 +7,8 @@
     "start": "node server.mjs",
     "test": "node --test"
   },
-  "comment": "Zero runtime dependencies. Redis is optional: set REDIS_URL and `npm i ioredis` to use the distributed backend instead of in-memory."
+  "comment": "Zero REQUIRED dependencies — in-memory store is the default. Redis is optional: set REDIS_URL to use the distributed backend (ioredis is an optionalDependency, loaded via dynamic import only when REDIS_URL is set).",
+  "optionalDependencies": {
+    "ioredis": "^5.11.1"
+  }
 }

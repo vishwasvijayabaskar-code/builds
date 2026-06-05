@@ -13,5 +13,12 @@ npm-debug.log*
 # Vault runtime data (encrypted blobs, regenerated locally)
 04-encrypted-vault/vault-data/
 
+# Secrets (keep .env.example, ignore real .env)
+.env
+*.local
+
+# Redis snapshots
+*.rdb
+
 # OS
 .DS_Store

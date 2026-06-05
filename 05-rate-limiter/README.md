@@ -42,12 +42,18 @@ app.use(rateLimit(limiter));            // Express, or the built-in-http demo
 npm test        # 8 tests: caps, resets, refills, key isolation, headers
 ```
 
-## Redis backend (optional)
+## Redis backend (optional) — verified
+All four strategies are tested against a real Redis instance (not just in-memory):
+each enforced its limit correctly and created the expected keys
+(`fw:` / `swl:` / `swc:` / `tb:`).
 ```bash
+brew install redis && redis-server --daemonize yes   # or your own Redis
 export REDIS_URL=redis://localhost:6379
-npm i ioredis
+npm install                                          # pulls the optional ioredis
 npm start       # logs "store=redis"
 ```
+`ioredis` is an **optionalDependency** loaded via dynamic import only when
+`REDIS_URL` is set — the in-memory default stays dependency-free.
 The counter strategies map to `INCR`/`PEXPIRE`; sliding-log uses a sorted set
 (`ZADD`/`ZREMRANGEBYSCORE`/`ZCARD`). For token bucket under real concurrency,
 make the read-modify-write atomic with this Lua script:
