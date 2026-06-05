@@ -1,0 +1,151 @@
+[
+  {
+    "id": "gates-scholarship",
+    "name": "Gates Scholarship",
+    "amount": 40000,
+    "deadline": "2026-09-15",
+    "provider": "Gates Foundation",
+    "description": "Full cost-of-attendance award for outstanding minority high school seniors with significant financial need and strong leadership.",
+    "tags": ["leadership", "minority", "financial need", "STEM", "service", "academic excellence"],
+    "eligibility": {
+      "minGpa": 3.3,
+      "gradeLevels": ["12"],
+      "citizenship": ["US citizen", "permanent resident", "DACA"],
+      "ethnicity": ["Black", "Hispanic", "Native American", "Asian Pacific Islander"],
+      "financialNeed": true,
+      "fieldsOfStudy": []
+    }
+  },
+  {
+    "id": "coca-cola-scholars",
+    "name": "Coca-Cola Scholars Program",
+    "amount": 20000,
+    "deadline": "2026-10-31",
+    "provider": "Coca-Cola Foundation",
+    "description": "Achievement-based award recognizing high school seniors for leadership, service, and academics.",
+    "tags": ["leadership", "service", "academic excellence", "community"],
+    "eligibility": {
+      "minGpa": 3.0,
+      "gradeLevels": ["12"],
+      "citizenship": ["US citizen", "permanent resident", "DACA", "international"],
+      "fieldsOfStudy": []
+    }
+  },
+  {
+    "id": "regeneron-sts",
+    "name": "Regeneron Science Talent Search",
+    "amount": 250000,
+    "deadline": "2026-11-10",
+    "provider": "Society for Science",
+    "description": "Premier science research competition for seniors who complete an original STEM research project.",
+    "tags": ["research", "STEM", "science", "biology", "engineering", "ISEF", "innovation"],
+    "eligibility": {
+      "minGpa": 0,
+      "gradeLevels": ["12"],
+      "citizenship": ["US citizen", "permanent resident", "international"],
+      "fieldsOfStudy": ["biology", "chemistry", "physics", "computer science", "engineering", "math"]
+    }
+  },
+  {
+    "id": "neuro-research-grant",
+    "name": "Young Neuroscience Researcher Grant",
+    "amount": 5000,
+    "deadline": "2026-08-01",
+    "provider": "National Neuroscience Society",
+    "description": "Supports high school students conducting computational biology or neuroscience research, including machine learning on biological data.",
+    "tags": ["research", "neuroscience", "computational biology", "machine learning", "deep learning", "lncRNA", "bioinformatics"],
+    "eligibility": {
+      "minGpa": 3.0,
+      "gradeLevels": ["9", "10", "11", "12"],
+      "citizenship": ["US citizen", "permanent resident", "international"],
+      "fieldsOfStudy": ["biology", "computer science", "neuroscience"]
+    }
+  },
+  {
+    "id": "women-in-stem",
+    "name": "Women in STEM Scholarship",
+    "amount": 10000,
+    "deadline": "2026-07-20",
+    "provider": "STEM Forward",
+    "description": "For young women pursuing science, technology, engineering, or math degrees.",
+    "tags": ["STEM", "women", "engineering", "technology", "computer science"],
+    "eligibility": {
+      "minGpa": 3.2,
+      "gradeLevels": ["11", "12"],
+      "gender": "female",
+      "fieldsOfStudy": ["computer science", "engineering", "physics", "math", "biology"]
+    }
+  },
+  {
+    "id": "nc-stem-future",
+    "name": "North Carolina STEM Futures Award",
+    "amount": 7500,
+    "deadline": "2026-09-01",
+    "provider": "NC Education Foundation",
+    "description": "For North Carolina students pursuing STEM with demonstrated project work.",
+    "tags": ["STEM", "North Carolina", "research", "project", "engineering"],
+    "eligibility": {
+      "minGpa": 3.0,
+      "gradeLevels": ["10", "11", "12"],
+      "state": "NC",
+      "fieldsOfStudy": ["biology", "computer science", "engineering", "math"]
+    }
+  },
+  {
+    "id": "first-gen-leaders",
+    "name": "First-Generation Leaders Scholarship",
+    "amount": 8000,
+    "deadline": "2026-10-01",
+    "provider": "Opportunity Fund",
+    "description": "For first-generation college-bound students who show leadership and resilience.",
+    "tags": ["first generation", "leadership", "community", "resilience"],
+    "eligibility": {
+      "minGpa": 2.8,
+      "gradeLevels": ["11", "12"],
+      "firstGen": true,
+      "fieldsOfStudy": []
+    }
+  },
+  {
+    "id": "entrepreneur-youth",
+    "name": "Youth Entrepreneurship Prize",
+    "amount": 15000,
+    "deadline": "2026-12-01",
+    "provider": "Founders Fund for Youth",
+    "description": "For students who have started a company, product, or startup with real traction.",
+    "tags": ["entrepreneurship", "startup", "business", "product", "innovation", "SaaS"],
+    "eligibility": {
+      "minGpa": 0,
+      "gradeLevels": ["9", "10", "11", "12"],
+      "fieldsOfStudy": []
+    }
+  },
+  {
+    "id": "civic-engagement",
+    "name": "Civic Engagement & Justice Award",
+    "amount": 6000,
+    "deadline": "2026-08-15",
+    "provider": "Civics Alliance",
+    "description": "Recognizes students active in teen court, mock trial, debate, or community justice programs.",
+    "tags": ["civic", "justice", "teen court", "debate", "leadership", "law", "service"],
+    "eligibility": {
+      "minGpa": 3.0,
+      "gradeLevels": ["10", "11", "12"],
+      "fieldsOfStudy": []
+    }
+  },
+  {
+    "id": "eagle-scout-award",
+    "name": "Scouting Excellence Scholarship",
+    "amount": 4000,
+    "deadline": "2026-09-30",
+    "provider": "National Scouting Foundation",
+    "description": "For Star, Life, or Eagle Scouts demonstrating sustained service and leadership.",
+    "tags": ["scouting", "leadership", "service", "eagle scout", "community"],
+    "eligibility": {
+      "minGpa": 2.7,
+      "gradeLevels": ["9", "10", "11", "12"],
+      "fieldsOfStudy": []
+    }
+  }
+]

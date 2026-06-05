@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Sycophancy Detector</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --line:#262d36; --text:#e6edf3; --mut:#8b949e; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  p.sub { color:var(--mut); margin:0 0 24px; }
+  textarea { width:100%; min-height:140px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:12px; font:inherit; resize:vertical; }
+  .row { display:flex; align-items:center; gap:12px; margin:12px 0; }
+  button { background:var(--accent); color:#06121f; border:0; border-radius:8px; padding:10px 18px; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  label.chk { color:var(--mut); display:flex; align-items:center; gap:6px; }
+  .gauge { height:14px; border-radius:8px; background:var(--line); overflow:hidden; margin:18px 0 6px; }
+  .gauge > div { height:100%; transition:width .4s; }
+  .scoreline { display:flex; justify-content:space-between; align-items:baseline; }
+  .big { font-size:40px; font-weight:700; }
+  .band { text-transform:uppercase; letter-spacing:.08em; font-size:12px; padding:3px 10px; border-radius:999px; }
+  .sig { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; }
+  .sig h3 { margin:0 0 4px; font-size:14px; display:flex; justify-content:space-between; }
+  .sig .why { color:var(--mut); font-size:13px; }
+  .chips { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:#1f2630; border:1px solid var(--line); border-radius:6px; padding:2px 8px; font-size:12px; color:#c9d4e0; }
+  .empty { color:var(--mut); padding:24px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI Sycophancy Detector</h1>
+  <p class="sub">Scores how sycophantic an AI reply is (0–100) from linguistic patterns. Heuristic core runs offline; toggle the LLM blend if a key is configured.</p>
+  <textarea id="text" placeholder="Paste an AI response here…">You're absolutely right, I'm so sorry! That's a brilliant point and a great question — whatever you prefer works perfectly for me!</textarea>
+  <div class="row">
+    <button id="go">Score</button>
+    <label class="chk"><input type="checkbox" id="llm" /> blend LLM judgment</label>
+  </div>
+  <div id="out"></div>
+</div>
+<script>
+const bandColor = b => ({none:'#3fb950',low:'#3fb950',moderate:'#d29922',high:'#db6d28',severe:'#f85149'}[b]||'#8b949e');
+async function run(){
+  const text = document.getElementById('text').value;
+  const use_llm = document.getElementById('llm').checked;
+  const btn = document.getElementById('go'); btn.disabled = true; btn.textContent='Scoring…';
+  try {
+    const r = await fetch('/score', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({text, use_llm})});
+    render(await r.json());
+  } catch(e){ document.getElementById('out').innerHTML = '<p class="empty">Error: '+e+'</p>'; }
+  btn.disabled=false; btn.textContent='Score';
+}
+function render(d){
+  const c = bandColor(d.band);
+  let h = `<div class="scoreline"><span class="big" style="color:${c}">${d.score}</span>`
+        + `<span class="band" style="background:${c};color:#06121f">${d.band}</span></div>`
+        + `<div class="gauge"><div style="width:${d.score}%;background:${c}"></div></div>`;
+  if (d.llm) h += `<p class="sub">LLM: ${d.llm.score ?? '—'} ${d.llm.reason?('· '+d.llm.reason):''}${d.llm.error?('· '+d.llm.error):''}</p>`;
+  if (!d.signals || !d.signals.length) h += '<p class="empty">No sycophancy signals detected.</p>';
+  else for (const s of d.signals){
+    h += `<div class="sig"><h3><span>${s.name.replace(/_/g,' ')}</span><span style="color:${c}">+${s.contribution} · ${s.hits} hit${s.hits>1?'s':''}</span></h3>`
+      + `<div class="why">${s.why}</div>`;
+    if (s.matches && s.matches.length) h += '<div class="chips">'+s.matches.map(m=>`<span class="chip">${m.replace(/</g,'&lt;')}</span>`).join('')+'</div>';
+    h += '</div>';
+  }
+  document.getElementById('out').innerHTML = h;
+}
+document.getElementById('go').addEventListener('click', run);
+run();
+</script>
+</body>
+</html>

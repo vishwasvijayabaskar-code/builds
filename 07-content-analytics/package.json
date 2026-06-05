@@ -1,0 +1,19 @@
+{
+  "name": "content-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node scripts/seed.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "comment": "Postgres + Apify are optional. The app reads data/posts.json (run `npm run seed`). Chart.js is loaded via CDN in the dashboard. Wire Postgres by replacing lib/store.js and Apify by setting APIFY_TOKEN (see lib/ingest.js)."
+}

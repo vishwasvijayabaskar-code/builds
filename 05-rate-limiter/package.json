@@ -1,0 +1,11 @@
+{
+  "name": "rate-limiter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "comment": "Zero runtime dependencies. Redis is optional: set REDIS_URL and `npm i ioredis` to use the distributed backend instead of in-memory."
+}

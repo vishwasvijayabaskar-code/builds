@@ -1,0 +1,11 @@
+{
+  "name": "encrypted-file-vault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "comment": "Zero runtime dependencies. AWS S3 is optional: set S3_BUCKET + AWS creds and `npm i @aws-sdk/client-s3` to store ciphertext in S3 instead of local disk."
+}

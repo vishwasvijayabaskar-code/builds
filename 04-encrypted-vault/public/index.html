@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Encrypted File Vault</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --line:#262d36; --text:#e6edf3; --mut:#8b949e; --accent:#58a6ff; --ok:#3fb950; --bad:#f85149; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:680px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:24px; margin:0 0 2px; }
+  .sub { color:var(--mut); margin:0 0 8px; }
+  .zk { display:inline-block; font-size:12px; color:var(--ok); border:1px solid var(--ok); border-radius:999px; padding:2px 10px; margin-bottom:20px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:18px; }
+  input[type=password], input[type=file] { width:100%; background:#0e1116; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:6px; }
+  button { background:var(--accent); color:#06121f; border:0; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  button:disabled { opacity:.5; }
+  label { font-size:13px; color:var(--mut); }
+  .file { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .file:last-child { border:0; }
+  .name { font-size:14px; }
+  .meta { color:var(--mut); font-size:12px; }
+  .status { font-size:13px; margin-top:8px; min-height:18px; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Encrypted File Vault</h1>
+  <p class="sub">Files are encrypted in your browser before upload. The server stores only ciphertext.</p>
+  <span class="zk">🔒 zero-knowledge · AES-256-GCM · PBKDF2 250k</span>
+
+  <div class="card">
+    <label>Passphrase (never sent to server)</label>
+    <input id="pass" type="password" placeholder="your secret passphrase" autocomplete="off" />
+    <div style="margin-top:14px">
+      <label>File to encrypt &amp; upload</label>
+      <input id="file" type="file" />
+    </div>
+    <div style="margin-top:14px"><button id="upload">Encrypt &amp; upload</button></div>
+    <div id="upStatus" class="status"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Stored files</strong><button class="ghost" id="refresh">Refresh</button>
+    </div>
+    <div id="list"></div>
+    <div id="dlStatus" class="status"></div>
+  </div>
+</div>
+
+<script type="module">
+import { encrypt, decrypt, bytesToB64 } from "/crypto-core.mjs";
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n < 1024 ? n + " B" : n < 1048576 ? (n/1024).toFixed(1) + " KB" : (n/1048576).toFixed(1) + " MB";
+
+async function listBlobs() {
+  const r = await fetch("/api/blobs");
+  const blobs = await r.json();
+  $("list").innerHTML = blobs.length ? "" : '<p class="meta">Vault empty.</p>';
+  for (const b of blobs) {
+    const row = document.createElement("div");
+    row.className = "file";
+    row.innerHTML = `<div><div class="name">${b.name}</div><div class="meta">${fmt(b.size)} · encrypted</div></div>`;
+    const actions = document.createElement("div");
+    const dl = document.createElement("button"); dl.className = "ghost"; dl.textContent = "Decrypt & download";
+    dl.onclick = () => download(b.id);
+    const del = document.createElement("button"); del.className = "ghost"; del.textContent = "✕"; del.style.marginLeft = "8px";
+    del.onclick = async () => { await fetch(`/api/blobs/${b.id}`, { method: "DELETE" }); listBlobs(); };
+    actions.append(dl, del); row.append(actions); $("list").append(row);
+  }
+}
+
+$("upload").onclick = async () => {
+  const pass = $("pass").value, f = $("file").files[0];
+  const st = $("upStatus");
+  if (!pass || !f) { st.className = "status bad"; st.textContent = "Need passphrase and a file."; return; }
+  st.className = "status"; st.textContent = "Encrypting…";
+  const buf = new Uint8Array(await f.arrayBuffer());
+  const env = await encrypt(pass, buf);
+  env.name = f.name;
+  const r = await fetch("/api/blobs", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(env) });
+  if (r.ok) { st.className = "status ok"; st.textContent = `Uploaded "${f.name}" (ciphertext only).`; $("file").value = ""; listBlobs(); }
+  else { st.className = "status bad"; st.textContent = "Upload failed."; }
+};
+
+async function download(id) {
+  const pass = $("pass").value, st = $("dlStatus");
+  if (!pass) { st.className = "status bad"; st.textContent = "Enter the passphrase used to encrypt."; return; }
+  st.className = "status"; st.textContent = "Fetching & decrypting…";
+  const env = await (await fetch(`/api/blobs/${id}`)).json();
+  try {
+    const plain = await decrypt(pass, env);
+    const blob = new Blob([plain]);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = env.name || "file";
+    a.click(); URL.revokeObjectURL(a.href);
+    st.className = "status ok"; st.textContent = `Decrypted "${env.name}".`;
+  } catch {
+    st.className = "status bad"; st.textContent = "Decryption failed — wrong passphrase or tampered blob.";
+  }
+}
+
+$("refresh").onclick = listBlobs;
+listBlobs();
+</script>
+</body>
+</html>

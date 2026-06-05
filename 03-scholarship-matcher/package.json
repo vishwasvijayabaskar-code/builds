@@ -1,0 +1,18 @@
+{
+  "name": "scholarship-matcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  },
+  "comment": "Supabase + OpenAI are optional. Add @supabase/supabase-js and openai only if you wire real services; the app runs on the bundled JSON dataset + keyword fit without them."
+}
